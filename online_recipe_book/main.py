@@ -1,8 +1,8 @@
 from fastapi import FastAPI
-from routers import recipes, categories
+from routers import categories, recipes
 import os
 from dotenv import load_dotenv
-from database import get_db_connection
+from database import get_db_conn
 load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
 app = FastAPI()
@@ -12,7 +12,7 @@ app.include_router(recipes.router)
 
 @app.on_event("startup")
 def startup():
-    conn = get_db_connection()
+    conn = get_db_conn()
     cursor = conn.cursor()
     cursor.execute("""
        CREATE TABLE IF NOT EXISTS categories (
