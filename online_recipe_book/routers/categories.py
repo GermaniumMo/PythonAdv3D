@@ -53,3 +53,14 @@ def update_category(category_id: int, category: CategoryCreate):
     return Category(id=category_id, name=category.name)
 
 
+@router.delete("/categories/{category_id}", response_model=dict)
+def delete_category(category_id: int):
+    conn = get_db_conn()
+    cursor = conn.cursor()
+    cursor.excecute("delete from categories where id = ?", (category_id,))
+    if cursor.rowcount == 0:
+        conn.close()
+        raise HTTPException(status_code=404, detail="Category not found")
+    conn.commit()
+    conn.close()
+    return {"detail": "Category deleted"}
